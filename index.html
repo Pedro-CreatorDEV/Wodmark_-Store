@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WODMARK | Vestuário e Acessórios de Treino</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barra de progresso da rolagem -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Barra de aviso superior típica de e-commerce -->
+  <div class="announcement-bar">
+    Frete grátis nas compras acima de R$ 249,00 • Parcele em até 6x sem juros
+  </div>
+
+  <!-- Cabeçalho principal -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__name">WODMARK</span>
+        <span class="brand__tag">WOD por WOD, construímos o nosso legado.</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação da loja">
+        <a href="#colecao" class="nav__link">Coleção</a>
+        <a href="#diferenciais" class="nav__link">Diferenciais</a>
+        <button id="open-cart-btn" type="button" class="cart-btn" aria-label="Abrir carrinho">
+          <span>Carrinho</span>
+          <span id="cart-count" class="cart-btn__count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Banner principal da loja -->
+    <section class="hero reveal">
+      <div class="container hero__inner">
+        <span class="hero__badge">Nova Coleção 2026</span>
+        <h1 class="hero__title">Feita para aguentar o ritmo do seu WOD.</h1>
+        <p class="hero__subtitle">
+          Peças técnicas e acessórios desenvolvidos para alta intensidade, mobilidade total e máxima durabilidade no box.
+        </p>
+        <div class="hero__actions">
+          <a href="#colecao" class="btn btn--primary">Explorar Coleção</a>
+          <a href="#diferenciais" class="btn btn--ghost">Conhecer a Marca</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine de produtos com filtro por categoria -->
+    <section id="colecao" class="section reveal" aria-labelledby="colecao-heading">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="section__eyebrow">Loja Oficial</p>
+            <h2 id="colecao-heading" class="section__title">Destaques da Coleção</h2>
+          </div>
+
+          <!-- Botões de filtro que serão controlados pelo script.js -->
+          <div class="filter-group" role="group" aria-label="Filtrar produtos por categoria">
+            <button type="button" class="filter-btn is-active" data-category="ALL">Todos</button>
+            <button type="button" class="filter-btn" data-category="Vestuário">Vestuário</button>
+            <button type="button" class="filter-btn" data-category="Acessórios">Acessórios</button>
+            <button type="button" class="filter-btn" data-category="Grip & Suporte">Grip &amp; Suporte</button>
+          </div>
+        </div>
+
+        <!-- O script.js vai gerar os cards de produtos aqui dentro -->
+        <div id="products-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Diferenciais comerciais reais da loja -->
+    <section id="diferenciais" class="section section--alt reveal" aria-labelledby="diferenciais-heading">
+      <div class="container">
+        <p class="section__eyebrow">Por que escolher a WODMARK</p>
+        <h2 id="diferenciais-heading" class="section__title">Construída para Performance</h2>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-card__tag">01 • Tecido</span>
+            <h3>Leveza e Respirabilidade</h3>
+            <p>Modelagem pensada para amplitude total em agachamentos, LPO e movimentos ginásticos.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-card__tag">02 • Garantia</span>
+            <h3>Primeira Troca Grátis</h3>
+            <p>Errou o tamanho? Você tem até 30 dias para solicitar a troca sem burocracia.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-card__tag">03 • Envio</span>
+            <h3>Despacho Rápido</h3>
+            <p>Pedidos confirmados são separados e enviados em até 24 horas úteis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fundo escuro atrás do carrinho -->
+  <div id="cart-backdrop" class="backdrop" hidden></div>
+
+  <!-- Gaveta lateral do carrinho -->
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Seu Carrinho</h2>
+      <button id="close-cart-btn" type="button" class="icon-btn" aria-label="Fechar carrinho">✕</button>
+    </div>
+
+    <div id="cart-items" class="cart-drawer__body"></div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">R$ 0,00</strong>
+      </div>
+      <button id="checkout-btn" type="button" class="btn btn--primary btn--full">
+        Finalizar Compra
+      </button>
+      <p id="checkout-msg" class="checkout-msg" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Rodapé da loja -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong class="footer__brand">WODMARK</strong>
+        <p class="footer__slogan">WOD por WOD, construímos o nosso legado.</p>
+      </div>
+      <span class="footer__copy">© 2026 WODMARK. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
